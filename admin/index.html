@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTC Admin Panel</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div id="loginView" class="login-container">
+    <div class="login-card">
+      <h2>MTC Admin Panel</h2>
+      <p>Sign in to manage orders, balances, and system settings</p>
+      <form id="adminLoginForm">
+        <label>Admin Email</label>
+        <input type="email" id="adminEmail" placeholder="Enter admin email" required />
+        <label>Password</label>
+        <input type="password" id="adminPass" placeholder="Enter password" required />
+        <button type="submit">Login to MTC Panel</button>
+      </form>
+      <p id="loginError" class="error-text"></p>
+      <a href="../index.html" class="back-link">&larr; Back to Storefront</a>
+    </div>
+  </div>
+
+  <div id="dashboardView" class="dashboard hidden">
+    <aside class="sidebar">
+      <div class="brand">MTC PANEL</div>
+      <ul>
+        <li class="active">Dashboard Overview</li>
+        <li>Transaction Logs</li>
+        <li>Balance Control</li>
+      </ul>
+      <button onclick="logoutAdmin()" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="main-panel">
+      <header class="panel-header">
+        <h1>Control Center</h1>
+        <span class="admin-badge">Logged in as: namoc766@gmail.com</span>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Current User Balance</span>
+          <h3 id="adminBalanceDisplay">0 R$</h3>
+        </div>
+        <div class="stat-card">
+          <span>Total Transactions</span>
+          <h3 id="totalTxDisplay">0</h3>
+        </div>
+        <div class="stat-card">
+          <span>System Status</span>
+          <h3 class="online">Online</h3>
+        </div>
+      </section>
+
+      <section class="panel-box">
+        <h2>Quick Balance Adjustment</h2>
+        <div class="adjust-row">
+          <input type="number" id="adjustAmount" placeholder="Enter R$ amount" />
+          <button onclick="adminSetBalance()">Set Balance</button>
+          <button onclick="adminResetLogs()" class="danger">Clear Logs</button>
+        </div>
+      </section>
+
+      <section class="panel-box">
+        <h2>Recent Activity Logs</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>TX ID</th>
+              <th>Type</th>
+              <th>Target</th>
+              <th>Amount</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+  </html>
+  
