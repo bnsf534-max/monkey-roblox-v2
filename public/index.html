@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rolox - Digital Currency & Game Storefront</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">ROLOX</div>
+    <nav>
+      <a href="#packages" class="active">Buy Robux</a>
+      <a href="#transfer">Send / Gift</a>
+      <a href="admin/index.html" class="admin-link">MTC Admin Panel</a>
+    </nav>
+    <div class="balance-badge">Balance: <span id="userBalance">0</span> R$</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Instant Digital Currency & Transfers</h1>
+      <p>Select a package below or send virtual balance directly to a username. No subscriptions or external popups required.</p>
+    </section>
+
+    <section id="packages" class="grid">
+      <div class="card">
+        <div class="amount">400 R$</div>
+        <div class="price">$4.99</div>
+        <button onclick="addBalance(400)">Get Package</button>
+      </div>
+      <div class="card featured">
+        <div class="tag">POPULAR</div>
+        <div class="amount">800 R$</div>
+        <div class="price">$9.99</div>
+        <button onclick="addBalance(800)">Get Package</button>
+      </div>
+      <div class="card">
+        <div class="amount">1,700 R$</div>
+        <div class="price">$19.99</div>
+        <button onclick="addBalance(1700)">Get Package</button>
+      </div>
+      <div class="card">
+        <div class="amount">4,500 R$</div>
+        <div class="price">$49.99</div>
+        <button onclick="addBalance(4500)">Get Package</button>
+      </div>
+    </section>
+
+    <section id="transfer" class="transfer-box">
+      <h2>Transfer Balance</h2>
+      <div class="form-row">
+        <input type="text" id="recipientUser" placeholder="Recipient Username" />
+        <input type="number" id="sendAmount" placeholder="Amount (R$)" min="1" />
+        <button onclick="sendBalance()">Send Now</button>
+      </div>
+      <p id="statusMsg" class="status-msg"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
